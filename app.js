@@ -56,9 +56,9 @@ Exercise 5
 Solve Exercise 5 here:
 */
 
-constpokemon1 = pokemon[25];
-constpokemon2 = pokemon[39];
-constpokemon3 = pokemon[133];
+const pokemon1 = pokemon[25];
+const pokemon2 = pokemon[39];
+const pokemon3 = pokemon[133];
 
 game.party.push(constpokemon1, constpokemon2, constpokemon3);
 console.log(game.party);
@@ -71,7 +71,7 @@ Exercise 6
 Solve Exercise 6 here:
 */
 
-gyms.forEach(gym => {
+game.gyms.forEach(gym => {
   if (gym.difficulty < 3) {
     gym.completed = true;
   }
@@ -95,8 +95,8 @@ More Hints: The existing starter Pokemon will be *replaced* in your party with t
 Solve Exercise 7 here:
 */
 const starter = game.party[0];
-const evolvedform = pokemon[-1];
-game.party[0] =[7]; = evolvedform;
+const evolvedform = pokemon[7];
+game.party.splice(0, 1, = evolvedform);
 
 console.log(game.party);
 
@@ -178,7 +178,7 @@ Solve Exercise 12 here:
 */
 
 
-gyms.forEach(gym => {
+game.gyms.forEach(gym => {
   if (gym.difficulty < 6) {
     gym.completed = true;
   }
@@ -210,14 +210,15 @@ For example, if five gym objects have a value of `true` on their `completed` pro
 Solve Exercise 13 here:
 */
 game.gymStatus = function() {
-  const gymTally = { completed: 0, incomplete: 0 };
-    game.gyms.forEach gym => {
-    if (gym.completed)=== true {
-        gymTally.completed ++; 
-        } else {
-        gymTally.incomplete ++;
-        }
+  const gymTally = { completed: 0, incomplete: 0
     };
+    game.gyms.forEach((gym) => {
+    if (gym.completed) {
+        gymTally.completed++; 
+        } else {
+        gymTally.incomplete++;
+        }
+    });
     console.log(gymTally);          
 };
 
@@ -247,7 +248,7 @@ Exercise 15
 Solve Exercise 15 here:
 */
 
-gyms.forEach(gym => {
+game.gyms.forEach(gym => {
   if (gym.difficulty < 8) {
     gym.completed = true;
   }
